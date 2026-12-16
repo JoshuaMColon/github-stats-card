@@ -1,0 +1,25 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# Dependencies and build output
+node_modules
+dist
+dist-ssr
+*.local
+
+# Secrets. The real token lives in .env and must never be committed.
+.env
+.env.*
+!.env.example
+
+# Vercel CLI link folder
+.vercel
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+```

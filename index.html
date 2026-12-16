@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Colors the browser's address bar on mobile to match my dark background -->
+    <meta name="theme-color" content="#0b0f14">
+    <!-- The summary search engines and link previews show -->
+    <meta name="description" content="Look up any public GitHub profile and see the user's stats, top repositories and language mix on one card.">
+    <!-- The tab icon lives in public/, which Vite serves from the site root -->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <!-- Fonts: inter for the interface, JetBrains Mono for numbers and labels. -->
+    <!-- preconnect opens the connection to Google Fonts early so the text appears sooner. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- display=swap shows a fallback font right away instead of invisible test while the font loads. -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <title>Profile Stats Card</title>
+  </head>
+  <body>
+    <!-- React renders the whole app inside this one element. -->
+    <div id="root"></div>
+    <!-- The entry point. type="module" lets the browser load modern import/export code. -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
