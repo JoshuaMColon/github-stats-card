@@ -190,6 +190,7 @@ export function shapeProfile(user, repos, now = new Date()) {
     profileUrl: user.html_url,
     followers: user.followers,
     following: user.following,
+    publicRepos: user.public_repos,
     topRepos: pickTopRepos(repos),
     languages: languageBreakdown(repos),
     // A timestamp on the loot drop, like "last synced" on a save file.
