@@ -183,7 +183,7 @@ export function shapeProfile(user, repos, now = new Date()) {
     // Like a player with no custom nickname showing their account name instead:
     // || falls back to the login when name is empty (null).
     name: user.name || user.login,
-    avatarURL: sizedAvatar(user.avatar_url),
+    avatarUrl: sizedAvatar(user.avatar_url),
     // ?? null makes a missing bio an explicit null, so the card can simply check
     // "is there a bio?"
     bio: user.bio ?? null,
