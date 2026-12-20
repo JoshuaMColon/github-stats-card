@@ -1,0 +1,247 @@
+/* Think of this file like the level layout: page structure, header, search box,
+   and the loading and error states. */
+
+/* Like the playable area of a map: a centered column, at most 720px wide, with
+   side padding on phones */
+.app {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 16px 72px;
+  /* Like an invisible wall at the map edge: tooltips sit outside their buttons,
+     and even invisible, one poking past the screen edge would make the page
+     scroll sideways, so I clip it here. */
+  overflow-x: clip;
+}
+
+/* Like a title card: logo on the left, title and tagline beside it */
+.app__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+/* Like a rim light on a character: a thin ring and a soft green glow under the logo */
+.app__logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--border), 0 10px 30px -10px rgba(63, 185, 80, 0.5);
+}
+
+/* The game title: bold, with letters pulled slightly tighter */
+.app__title {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* The subtitle under the logo, in the muted text color */
+.app__tagline {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Like the stage in an arena where one fighter appears at a time: the area under
+   the search box where the skeleton, error or card shows up */
+.app__stage {
+  margin-top: 22px;
+}
+
+/* Like the credits line: small, faint and centered */
+.app__footer {
+  margin-top: 36px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Search */
+/* Like a chat input bar in a game lobby: one rounded bar holding the "@", the
+   input and the Search button in a row */
+.search__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* Like a selection highlight around the active menu: :focus-within lights up the
+   whole bar (green border and glow) while the input inside has focus */
+.search__row:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
+}
+
+/* The "@" is a faint prefix, like a greyed-out unit label next to a number */
+.search__at {
+  color: var(--faint);
+  font-family: var(--font-mono);
+}
+
+/* Like a widget set to "Fill" in a horizontal box: the input takes the free space.
+   min-width: 0 lets it shrink on narrow phones instead of pushing the Search
+   button off screen. Its own border and outline are removed because the bar
+   around it shows the focus. */
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  outline: none;
+}
+
+/* Hint text before anything is typed, faint like ghost text in a name-entry box */
+.search__input::placeholder {
+  color: var(--faint);
+}
+
+/* Like a row of quick-chat buttons: the "Try" row of example chips, which wraps
+   onto a second line when space runs out */
+.search__examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--faint);
+  font-size: 13px;
+}
+
+/* Error / not-found message */
+/* Like a "Mission Failed" panel: icon, title, hint, and an optional Try again
+   button stacked vertically and centered */
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+}
+
+/* Like a red warning marker on a HUD: the "!" in a circle. display: grid +
+   place-items centers it in one line. */
+.notice__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+  border: 1px solid rgba(248, 81, 73, 0.5);
+  border-radius: 50%;
+  background: rgba(248, 81, 73, 0.12);
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+/* The headline of the failure screen */
+.notice__title {
+  font-size: 18px;
+}
+
+/* Like keeping subtitles short enough to read at a glance: 42ch keeps the hint
+   to a comfortable reading width */
+.notice__hint {
+  max-width: 42ch;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Loading skeleton */
+/* Like a loading screen's placeholder layout: the skeleton's blocks stack
+   vertically with even gaps */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 24px;
+}
+
+/* Avatar circle beside the two name lines, like a portrait next to a nameplate */
+.skeleton__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The two name lines stack and take the remaining width */
+.skeleton__lines {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Three equal columns, matching the real stat tiles slot for slot */
+.skeleton__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* The stat placeholders are as tall as the real tiles */
+.skeleton__stats .skeleton__block {
+  height: 64px;
+}
+
+/* Like the shine sweeping across a locked item in a game store: each grey block
+   has a lighter band that slides across it (the shimmer). The gradient is twice
+   as wide as the block, and the animation moves it. */
+.skeleton__block {
+  height: 16px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--panel-2) 25%, #232d39 50%, var(--panel-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+
+/* The round portrait placeholder */
+.skeleton__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+}
+
+/* Like a looping animation in a montage: slides the gradient from right to left,
+   over and over */
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Like a "reduce camera shake" accessibility setting: people who ask their OS
+   for less motion get a still skeleton */
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__block {
+    animation: none;
+  }
+}
+
+/* Like a debug overlay you turn off before shipping: a raw preview of the data,
+   replaced by the real card in the next part. */
+.debug {
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}

@@ -1,0 +1,162 @@
+/* Think of this like a base material in Unreal: every button and button-styled
+   link starts from .btn, and the variants below are material instances. */
+.btn {
+  /* Like attaching a widget to a socket: relative makes the tooltip (::after)
+     position itself against the button */
+  position: relative;
+  /* Like a horizontal box in UMG: inline-flex centers the label and any icon,
+     with a small gap between them */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  /* Like a big enough hitbox: 40px tall is a comfortable tap target on a phone */
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  /* Like blending between animations instead of snapping: colors ease on hover,
+     and the press effect is quick */
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    transform 0.1s;
+}
+
+/* Like keeping a HUD style consistent: links styled as buttons don't get the
+   underline links normally get on hover */
+.btn:hover {
+  text-decoration: none;
+}
+
+/* Like a controller's button click: nudge down 1px while pressed, so a click
+   feels physical */
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* Like the glowing "Accept Quest" button: primary is the solid green Search button */
+.btn--primary {
+  background: var(--accent);
+  color: #04120a;
+}
+
+/* A brighter green on hover, like a menu option lighting up under the cursor */
+.btn--primary:hover {
+  background: #56d364;
+}
+
+/* Like the quieter "Back" option in a pause menu: ghost is dark with a border,
+   for secondary actions like "Try again" */
+.btn--ghost {
+  background: var(--panel-2);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+/* The border picks up the accent on hover, like a selection outline */
+.btn--ghost:hover {
+  border-color: var(--accent);
+}
+
+/* Like quick-select tags in a server browser: chips are small pill-shaped
+   buttons for the example usernames. A 999px radius makes the ends fully round. */
+.btn--chip {
+  min-height: 30px;
+  padding: 0 12px;
+  border-color: var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Hovering a chip highlights it, like hovering a tag in a menu */
+.btn--chip:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+/* Like an item tooltip in an RPG inventory: the hover tooltip. The text comes
+   from the data-tip attribute the Button component sets, so no extra element
+   is needed. It appears above the button after a short pause, and also for
+   keyboard users on focus. */
+.btn[data-tip]::after {
+  /* attr() copies the data-tip text into the pseudo-element, like binding a
+     text widget to a variable */
+  content: attr(data-tip);
+  position: absolute;
+  /* Floats 8px above the button, centered, like a nameplate over a character */
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 20;
+  padding: 6px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: #05080c;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  /* Like a HUD element with collision turned off: the tooltip never blocks
+     clicks on things under it */
+  pointer-events: none;
+  /* Hidden by default: invisible and 4px lower, so it slides up as it fades in.
+     translate(-50%) pulls it back by half its width to center it. */
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+/* Like a tooltip that waits until you actually hover an item: show it after a
+   0.3s pause so it doesn't flicker as the mouse passes by */
+.btn[data-tip]:hover::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 0.3s;
+}
+
+/* Like controller focus in a menu: on keyboard focus, show it right away */
+.btn[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Like keeping a nameplate on screen when a character stands at the edge:
+   buttons near the screen edges anchor the tooltip to the button's edge, so it
+   stays inside the viewport on a phone. */
+/* "start": the tooltip lines up with the button's left edge */
+.btn--tip-start[data-tip]::after {
+  left: 0;
+  transform: translate(0, 4px);
+}
+
+/* Same slide-up for the left-anchored version, minus the centering */
+.btn--tip-start[data-tip]:hover::after,
+.btn--tip-start[data-tip]:focus-visible::after {
+  transform: translate(0, 0);
+}
+
+/* "end": the tooltip lines up with the button's right edge */
+.btn--tip-end[data-tip]::after {
+  left: auto;
+  right: 0;
+  transform: translate(0, 4px);
+}
+
+/* Same slide-up for the right-anchored version */
+.btn--tip-end[data-tip]:hover::after,
+.btn--tip-end[data-tip]:focus-visible::after {
+  transform: translate(0, 0);
+}
