@@ -10,7 +10,7 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  /* Like a big enough hitbox: 40px tall is a comfortable tap target on a phone */
+  /* Like a big enough hit-box: 40px tall is a comfortable tap target on a phone */
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid transparent;
@@ -159,4 +159,10 @@
 .btn--tip-end[data-tip]:hover::after,
 .btn--tip-end[data-tip]:focus-visible::after {
   transform: translate(0, 0);
+}
+
+@media (hover: none) {
+  .btn[data-tip]::after {
+    display: none;
+  }
 }

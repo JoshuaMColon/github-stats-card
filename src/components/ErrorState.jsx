@@ -15,7 +15,7 @@ const COPY = {
   retry: false },
   invalid_username: {
     title: 'This is not a valid username',
-    hint: 'GitHub usernames use letters, number and single hyphens, up to 39 characters.',
+    hint: 'GitHub usernames use letters, numbers and single hyphens, up to 39 characters.',
     retry: false,
   },
   rate_limited: {
