@@ -1,11 +1,11 @@
-// src/component/ErrorState.jsx: the message shown when the lookup fails.
+// src/components/ErrorState.jsx: the message shown when the lookup fails.
 
-// The same button party member, borrowed for "Try again".
+// The same Button component, used here for "Try again".
 import Button from './Button.jsx'
 
-// Think of this like a game's error message table: one friendly line per kind
-// of failure, the way "player not found" (404), "empty stamina bar" (429) and
-// "guild hall server down" (502) each get their own screen. The keys match the
+// A lookup table with one friendly message per kind of failure: user not
+// found (404), rate limited (429) and GitHub down (502) each get their own
+// wording. The keys match the
 // "error" values my server sends (plus "network", which comes from api.js).
 // "retry" says whether to offer Try again. It's only offered when trying again
 // could actually help; retrying a misspelled name never will.
@@ -29,30 +29,30 @@ const COPY = {
   retry: true },
 }
 
-// Like a cooldown timer shown in the player's own clock: turns an ISO date string
+// Turns an ISO date string
 // into a short local time like "10:42 AM". The [] means "use the visitor's own
 // locale", so the format matches their settings.
 function formatTime(iso) {
   // new Date(iso) turns the text into a date object, and .toLocaleTimeString() is a clock set
-  // to the player's region: it returns text like "10:42 AM" in their own format.
+  // to the visitor's region: it returns text like "10:42 AM" in their own format.
   return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
 }
 
-// Props (the gear App hands over): error (the ApiError from api.js) and onRetry
+// Props passed in by App: error (the ApiError from api.js) and onRetry
 // (a function from App).
 export default function ErrorState({ error, onRetry }) {
-  // Step 1: like looking up a status effect's description by its ID.
+  // Step 1: look up the message for this error kind.
   // COPY[error.kind] reads the entry whose key is the error's kind, and if the
   // kind is unknown, ?? falls back to the generic message, so nothing shows blank.
   const copy = COPY[error.kind] ?? COPY.upstream_error
-  // Step 2: like showing when the stamina bar refills: for rate limits with a
+  // Step 2: for rate limits with a
   // known reset time, add "Try again after 10:42 AM." The ternary
   // (condition ? a : b) gives the sentence or an empty string.
   const resetNote = error.kind === 'rate_limited' && error.resetAt ? ' Try again after ' +
   formatTime(error.resetAt) + '.' : ''
 
   return (
-    // Like a pop-up warning that interrupts the game: role="alert" makes screen
+    // role="alert" makes screen
     // readers read the message as soon as it appears.
     <div className="notice" role="alert">
       <div className="notice__icon" aria-hidden="true">
@@ -60,7 +60,7 @@ export default function ErrorState({ error, onRetry }) {
       </div>
       <h2 className="notice__title">{copy.title}</h2>
       <p className="notice__hint">{copy.hint + resetNote}</p>
-      {/* Like a "Retry" option that only shows on screens where it makes sense:
+      {/* The retry button only shows when retrying can help:
           with &&, if copy.retry is false React renders nothing, and if it's true
           it renders the button. onRetry comes from App and repeats the last lookup. */}
       {copy.retry && (
@@ -72,5 +72,5 @@ export default function ErrorState({ error, onRetry }) {
   )
 }
 
-// Every failure has a kind, and ErrorState maps each kind to a title, a hint whether retrying makes sense.
+// Every failure has a kind, and ErrorState maps each kind to a title, a hint and whether retrying makes sense.
 // For rate limits it even shows the time GitHub will accept requests again.

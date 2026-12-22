@@ -1,20 +1,20 @@
-/* Think of this file like the level layout: page structure, header, search box,
+/* Page layout: page structure, header, search box,
    and the loading and error states. */
 
-/* Like the playable area of a map: a centered column, at most 720px wide, with
+/* A centered column, at most 720px wide, with
    side padding on phones */
 .app {
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
   padding: 44px 16px 72px;
-  /* Like an invisible wall at the map edge: tooltips sit outside their buttons,
+  /* Tooltips sit outside their buttons,
      and even invisible, one poking past the screen edge would make the page
      scroll sideways, so I clip it here. */
   overflow-x: clip;
 }
 
-/* Like a title card: logo on the left, title and tagline beside it */
+/* Header: logo on the left, title and tagline beside it */
 .app__header {
   display: flex;
   align-items: center;
@@ -22,7 +22,7 @@
   margin-bottom: 28px;
 }
 
-/* Like a rim light on a character: a thin ring and a soft green glow under the logo */
+/* A thin ring and a soft green glow around the logo */
 .app__logo {
   width: 44px;
   height: 44px;
@@ -30,7 +30,7 @@
   box-shadow: 0 0 0 1px var(--border), 0 10px 30px -10px rgba(63, 185, 80, 0.5);
 }
 
-/* The game title: bold, with letters pulled slightly tighter */
+/* The page title: bold, with letters pulled slightly tighter */
 .app__title {
   font-size: 22px;
   font-weight: 700;
@@ -43,13 +43,13 @@
   font-size: 14px;
 }
 
-/* Like the stage in an arena where one fighter appears at a time: the area under
+/* The area under
    the search box where the skeleton, error or card shows up */
 .app__stage {
   margin-top: 22px;
 }
 
-/* Like the credits line: small, faint and centered */
+/* Footer: small, faint and centered */
 .app__footer {
   margin-top: 36px;
   color: var(--faint);
@@ -59,7 +59,7 @@
 }
 
 /* Search */
-/* Like a chat input bar in a game lobby: one rounded bar holding the "@", the
+/* One rounded bar holding the "@", the
    input and the Search button in a row */
 .search__row {
   display: flex;
@@ -72,20 +72,20 @@
   box-shadow: var(--shadow);
 }
 
-/* Like a selection highlight around the active menu: :focus-within lights up the
+/* :focus-within lights up the
    whole bar (green border and glow) while the input inside has focus */
 .search__row:focus-within {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow);
 }
 
-/* The "@" is a faint prefix, like a greyed-out unit label next to a number */
+/* The "@" is a faint prefix in front of the input */
 .search__at {
   color: var(--faint);
   font-family: var(--font-mono);
 }
 
-/* Like a widget set to "Fill" in a horizontal box: the input takes the free space.
+/* flex: 1 makes the input take the free space in the row.
    min-width: 0 lets it shrink on narrow phones instead of pushing the Search
    button off screen. Its own border and outline are removed because the bar
    around it shows the focus. */
@@ -100,12 +100,12 @@
   outline: none;
 }
 
-/* Hint text before anything is typed, faint like ghost text in a name-entry box */
+/* Placeholder text shown before anything is typed, in a faint color */
 .search__input::placeholder {
   color: var(--faint);
 }
 
-/* Like a row of quick-chat buttons: the "Try" row of example chips, which wraps
+/* The "Try" row of example chips, which wraps
    onto a second line when space runs out */
 .search__examples {
   display: flex;
@@ -118,7 +118,7 @@
 }
 
 /* Error / not-found message */
-/* Like a "Mission Failed" panel: icon, title, hint, and an optional Try again
+/* Error panel: icon, title, hint, and an optional Try again
    button stacked vertically and centered */
 .notice {
   display: flex;
@@ -132,7 +132,7 @@
   text-align: center;
 }
 
-/* Like a red warning marker on a HUD: the "!" in a circle. display: grid +
+/* The "!" in a red circle. display: grid +
    place-items centers it in one line. */
 .notice__icon {
   display: grid;
@@ -148,12 +148,12 @@
   font-weight: 600;
 }
 
-/* The headline of the failure screen */
+/* The heading of the error message */
 .notice__title {
   font-size: 18px;
 }
 
-/* Like keeping subtitles short enough to read at a glance: 42ch keeps the hint
+/* 42ch keeps the hint
    to a comfortable reading width */
 .notice__hint {
   max-width: 42ch;
@@ -163,7 +163,7 @@
 }
 
 /* Loading skeleton */
-/* Like a loading screen's placeholder layout: the skeleton's blocks stack
+/* The skeleton's blocks stack
    vertically with even gaps */
 .skeleton {
   display: flex;
@@ -172,7 +172,7 @@
   padding: 28px 24px;
 }
 
-/* Avatar circle beside the two name lines, like a portrait next to a nameplate */
+/* Avatar circle beside the two name lines */
 .skeleton__head {
   display: flex;
   align-items: center;
@@ -199,7 +199,7 @@
   height: 64px;
 }
 
-/* Like the shine sweeping across a locked item in a game store: each grey block
+/* Each grey block
    has a lighter band that slides across it (the shimmer). The gradient is twice
    as wide as the block, and the animation moves it. */
 .skeleton__block {
@@ -210,14 +210,14 @@
   animation: shimmer 1.3s linear infinite;
 }
 
-/* The round portrait placeholder */
+/* The round avatar placeholder */
 .skeleton__avatar {
   width: 80px;
   height: 80px;
   border-radius: 50%;
 }
 
-/* Like a looping animation in a montage: slides the gradient from right to left,
+/* Slides the gradient from right to left,
    over and over */
 @keyframes shimmer {
   to {
@@ -225,23 +225,10 @@
   }
 }
 
-/* Like a "reduce camera shake" accessibility setting: people who ask their OS
+/* Accessibility: people who ask their OS
    for less motion get a still skeleton */
 @media (prefers-reduced-motion: reduce) {
   .skeleton__block {
     animation: none;
   }
-}
-
-/* Like a debug overlay you turn off before shipping: a raw preview of the data,
-   replaced by the real card in the next part. */
-.debug {
-  overflow: auto;
-  padding: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--panel);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
 }

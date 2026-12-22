@@ -1,4 +1,4 @@
-<!-- My app icon: a 3x3 gird of green squares, like a GitHub contribution graph. -->
+<!-- My app icon: a 3x3 grid of green squares, like a GitHub contribution graph. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- Dark rounded tile with a thin border. -->
   <rect width="64" height="64" rx="14" fill="#0b0f14"/>

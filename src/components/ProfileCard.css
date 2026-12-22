@@ -1,0 +1,281 @@
+/* The card's frame. The loading
+   skeleton reuses it too, so both share the same frame. */
+.card {
+  position: relative;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* The colored strip across the top is
+   three layered backgrounds, top layer first: a dark fade on the left, thin dark
+   vertical bars every 16px (like contribution-graph columns), and a
+   green-to-blue diagonal wash underneath. */
+.card__banner {
+  height: 84px;
+  /* Only the top corners are rounded, to match the card */
+  border-radius: var(--radius) var(--radius) 0 0;
+  background:
+    linear-gradient(90deg, rgba(11, 15, 20, 0.55), transparent 60%),
+    repeating-linear-gradient(90deg, transparent 0 14px, rgba(11, 15, 20, 0.35) 14px 16px),
+    linear-gradient(135deg, #1f6f3a, #2ea043 45%, #1d4e89);
+}
+
+/* Header row:
+   avatar and name sit side by side, and the negative top margin pulls this row
+   up so the avatar overlaps the banner. */
+.card__head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: -44px;
+  padding: 0 24px;
+}
+
+/* The round avatar. The border is the card's color.
+   flex: none stops it from shrinking, and object-fit: cover crops instead of stretching. */
+.card__avatar {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border: 4px solid var(--panel);
+  border-radius: 50%;
+  background: var(--panel-2);
+  object-fit: cover;
+}
+
+/* min-width: 0 lets long names wrap
+   instead of overflowing the row */
+.card__id {
+  min-width: 0;
+  padding-bottom: 6px;
+}
+
+/* overflow-wrap: anywhere breaks very
+   long words so they never widen the page */
+.card__name {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.card__login {
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+.card__bio {
+  margin: 16px 24px 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* Stat tiles in
+   three equal columns */
+.card__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 24px 0;
+}
+
+/* column-reverse puts the number
+   (dd) above the label (dt) visually, while the HTML keeps the label first for
+   screen readers */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+  text-align: center;
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.stat__label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Spacing around the Languages and Top
+   repositories sections */
+.card__section {
+  margin: 24px 24px 0;
+}
+
+/* Uppercase section headings */
+.card__label {
+  margin-bottom: 10px;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The faint "No ... yet" notes */
+.card__empty {
+  color: var(--faint);
+  font-size: 14px;
+}
+
+/* Language bar */
+/* A pill-shaped track. Segments sit side by side with
+   2px gaps, and overflow: hidden rounds off the first and last segment's ends. */
+.langbar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--panel-2);
+}
+
+/* flex-basis: 0 means each segment's width comes
+   only from flex-grow (the repo count). min-width keeps a tiny language visible. */
+.langbar__segment {
+  flex-basis: 0;
+  min-width: 6px;
+}
+
+/* The legend: the list under the bar, with items wrapping onto new lines as needed */
+.langlist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.langlist__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.langlist__percent {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* The small colored circle used in the legend
+   and the repo rows */
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* Repository list */
+/* Repo boxes stacked with even gaps */
+.repos {
+  display: grid;
+  gap: 10px;
+}
+
+.repo {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+
+/* Name on the left, stars pushed to the right */
+.repo__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* min-width: 0 and overflow-wrap let a very
+   long repo name wrap */
+.repo__name {
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* flex: none keeps the star count from
+   being squeezed by a long name */
+.repo__stars {
+  flex: none;
+  color: var(--warn);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.repo__desc {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13.5px;
+  overflow-wrap: anywhere;
+}
+
+.repo__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+/* Footer */
+/* Fetched time on the left, View on GitHub
+   on the right, with a divider line above */
+.card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.card__fetched {
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* On phones (420px wide or less)
+   I swap the 24px side margins for 16px padding, so the card's content gets more room */
+@media (max-width: 420px) {
+  .card__head,
+  .card__stats,
+  .card__section,
+  .card__foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .card__bio,
+  .card__stats,
+  .card__section {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .card__bio {
+    padding: 0 16px;
+  }
+
+  .card__stats {
+    margin-top: 20px;
+  }
+}

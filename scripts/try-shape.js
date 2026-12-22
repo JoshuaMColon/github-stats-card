@@ -1,12 +1,12 @@
-// Like a test map in Unreal: I drop fake data in and watch what
-// shape.js does, with no browser and no network.
+// Feeds fake data into shape.js and prints what it returns,
+// with no browser and no network.
 // Run it from the project root with: node scripts/try-shape.js
 
-// Like pulling two specific tools from the toolbox: these are names imports.
+// These are named imports: the names in { } match the exports in shape.js.
 // ../ goes up one folder, because this file is in scripts/ and shape.js is in server/.
 import { isValidUsername, shapeProfile } from "../server/shape.js";
 
-// A training dummy: a fake user with only the fields shape.js reads. name is
+// A fake user with only the fields shape.js reads. name is
 // null on purpose, to prove the fallback to the login works.
 const user = {
   login: "octo-dev",
@@ -19,7 +19,7 @@ const user = {
   public_repos: 5,
 };
 
-// Like a spawner Blueprint for test enemies: one arrow function that builds a
+// A small helper: one arrow function that builds a
 // fake repo per line. fork and pushed have default values, so I only pass them
 // when a test needs them. The ( ) around { } make it return the object.
 const repo = (
@@ -38,7 +38,7 @@ const repo = (
   pushed_at: pushed,
 });
 
-// Each dummy tests one rule, like small obstacle course:
+// Each fake repo tests one rule:
 //   - "site" and "tool" tie on 4 stars, and "tool" was pushed later, so it should win
 //   - "big-fork" has the most stars but is a fork, so it must be ignored
 //   - "notes" has no language, so it shouldn't show in the language breakdown
@@ -50,16 +50,16 @@ const repos = [
   repo("notes", 0, null),
 ];
 
-// Like opening the debug console: JSON.stringify(value, null, 2) prints the
+// JSON.stringify(value, null, 2) prints the
 // object as indented text so I can read it.
-// JSON.stringify() packs an object into a text crate for shipping: it returns a string.
-// console.log() is the debug console: it prints what I give it to the terminal.
+// JSON.stringify() turns an object into a string.
+// console.log() prints what I give it to the terminal.
 console.log(JSON.stringify(shapeProfile(user, repos), null, 2));
 
-// The gate-guard drill: good names should print true, every bad one false.
+// Username validation check: good names should print true, every bad one false.
 // 'x'.repeat(40) is one character over GitHub's limit, and padEnd(16) lines up the column.
 console.log("\nUsername checks:");
-// 'x',repeat(40) is a copy machine: it returns a NEW string with the text 40 times over.
+// 'x'.repeat(40) returns a NEW string with "x" repeated 40 times.
 for (const name of [
   "JoshuaMColon",
   "a-b",
@@ -70,6 +70,6 @@ for (const name of [
   "",
   "x".repeat(40),
 ]) {
-  // .padEnd(16) adds spacer tiles: it returns a NEW string filled out with spaces to 16 characters.
+  // .padEnd(16) returns a NEW string filled out with spaces to 16 characters.
   console.log(JSON.stringify(name).padEnd(16), isValidUsername(name));
 }
