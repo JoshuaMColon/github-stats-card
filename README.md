@@ -1,16 +1,46 @@
-# React + Vite
+# GitHub Profile Stats Card
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Type a GitHub username and get a card with the avatar, bio, follower counts, top repositories by stars, and
+a language breakdown. Loads [@JoshuaMColon](https://github.com/JoshuaMColon) by default.
 
-Currently, two official plugins are available:
+Built with **React + Vite** and one **Vercel serverless function** that talks to the GitHub REST API. The
+GitHub token stays on the server and is never sent to the browser.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How it works
 
-## React Compiler
+```text
+Browser (React)  ->  /api/github?username=...  -> GitHub REST API
+                     (serverless function,        /users/:name
+                      holds GITHUB_TOKEN)         /users/:name/repos
+Browser (React)  <-  small shaped JSON         <- big raw responses
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- `api/github.js` validates the username, calls GitHub, handles errors, sets cache headers.
+- `server/shape.js` turns GitHub's raw data into the few fields the card needs.
+- `src/` is the React app: search box, loading skeleton, error messages, the card.
 
-## Expanding the Oxlint configuration
+## Run it locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+npm install
+cp .env.example .env    # then paste your token into .env
+npm run dev
+```
+
+The app works without a token too, but GitHub then allows only 60 requests an hour.
+
+## Environment variables
+
+| Name | Where | Purpose |
+| --- | --- | --- |
+| `GITHUB_TOKEN` | server only | Fine-grained token with no extra permissions. Raises the rate limit from 60 to 5,000 requests an hour. |
+
+## Deploy
+
+Import the repo on Vercel (free Hobby plan), add `GITHUB_TOKEN` under Settings, Environment Variables, and
+deploy.
+
+## Notes
+
+- Responses are cached at the edge for 5 minutes, so repeat lookups don't touch GitHub.
+- Only the first 100 public repos are analyzed. Forks are ignored.
